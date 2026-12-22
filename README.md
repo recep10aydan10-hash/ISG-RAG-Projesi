@@ -21,11 +21,11 @@ Baseline aynı Gemini modelini kaynak metin vermeden kullanır. Önceki Colab ç
 | Hit@1 | — | 42/50 (%84) |
 | Hit@3 | — | 46/50 (%92) |
 
-Hedef Hit@3 ≥ %80. Değerler önceki Colab deneyine aittir. İçerik ve kaynak puanları belgeye dayalı tek değerlendiricili inceleme ile verilmiştir; bağımsız uzman doğrulaması yoktur. Boş baseline yanıtı 0 puanlanmıştır. Madde numarası ve kaynak adı değerlendirilmiştir; fıkra/bent ayrı puanlanmamıştır. Soruların kaynak adı içermesi arama başarısını yükseltebilir. Sonuçlar genel mevzuat doğruluğunu garanti etmez.
+Hedef Hit@3 ≥ %80. Değerler önceki Colab deneyine aittir. İçerik ve kaynak puanları belgeye dayalı, yapay zekâ destekli tek değerlendiricili inceleme ile verilmiştir; bağımsız uzman doğrulaması yoktur. Boş baseline yanıtı 0 puanlanmıştır. Madde numarası ve kaynak adı değerlendirilmiştir; fıkra/bent ayrı puanlanmamıştır. Soruların kaynak adı içermesi arama başarısını yükseltebilir. Sonuçlar genel mevzuat doğruluğunu garanti etmez.
 
-![Model karşılaştırması](results/model_karsilastirma.png)
+![Model karşılaştırması](model_karsilastirma.png)
 
-![Arama performansı](results/arama_performansi.png)
+![Arama performansı](arama_performansi.png)
 
 Hit@3 başarısız sorular: 7, 17, 24, 39. RAG cevap değerlendirmesinde 3. soru da başarısızdır (çalışan temsilcisi tanımına ulaşamamıştır). Bu örnekler yanlış kaynak seçiminin cevap kalitesini etkilediğini gösterir.
 
@@ -39,8 +39,8 @@ Hit@3 başarısız sorular: 7, 17, 24, 39. RAG cevap değerlendirmesinde 3. soru
    uploaded = files.upload()
    ~~~
    ~~~python
-   !unzip -q ISG-RAG-Projesi.zip
-   %cd /content/ISG-RAG-Projesi
+   !unzip -q ISG-RAG-Projesi-main.zip
+   %cd /content/ISG-RAG-Projesi-main
    ~~~
 3. Düzenlenmiş notebook dosyası `ISG_RAG_Projesi.ipynb` içinde ilk bölüm kayıtlı sonuçları API kullanmadan yeniden oluşturur. İkinci bölümden itibaren bağımlılıklar yüklenir.
 4. Colab Secrets bölümünde `GEMINI_API_KEY` oluşturun ve notebook erişimini etkinleştirin. Anahtarınızı GitHub'a koymayın.
@@ -53,11 +53,13 @@ Python ortamında `pip install -r requirements.txt jupyter` çalıştırın, pro
 ## Dosyalar
 
 - `ISG_RAG_Projesi.ipynb`: düzenlenmiş yürütülebilir çalışma defteri, retrieval ve isteğe bağlı deney.
-- `data/`: iki kaynak PDF, 50 soruluk test ve özgün Colab çalışmasından arşivlenen 69 kanun parçası (varsayılan olarak kullanılır; notebook PDF'den yeniden bölme seçeneği de sunar).
-- `results/model_karsilastirma.csv`: kaydedilmiş 100 cevap kaydı.
-- `results/degerlendirme_sonuclari.csv`: içerik ve kaynak 0/1 puanları.
-- `results/deney_ozeti.json`: önceki Colab arama ölçümleri ve karşılaştırma özeti.
-- `results/*.png`: rapor grafikleri.
+- `6331_ISG_Kanunu.pdf`, `Risk_Degerlendirmesi.pdf`: kaynak belgeler.
+- `test_seti.csv`: 50 soruluk test.
+- `kanun_chunks.json`: özgün Colab çalışmasından arşivlenen 69 kanun parçası (varsayılan olarak kullanılır; notebook PDF'den yeniden bölme seçeneği de sunar).
+- `model_karsilastirma.csv`: kaydedilmiş 100 cevap kaydı.
+- `degerlendirme_sonuclari.csv`: içerik ve kaynak 0/1 puanları.
+- `deney_ozeti.json`: önceki Colab arama ölçümleri ve karşılaştırma özeti.
+- `*.png`: rapor grafikleri.
 
 ## Sınırlamalar ve tekrar üretilebilirlik
 
