@@ -1,0 +1,6 @@
+.env
+__pycache__/
+.ipynb_checkpoints/
+index/
+results/*_yeni.csv
+results/arama_yeni_deney.csv

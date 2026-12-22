@@ -1,0 +1,8 @@
+numpy
+pandas
+matplotlib
+pypdf
+faiss-cpu
+sentence-transformers
+google-genai
+gradio

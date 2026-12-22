@@ -1,0 +1,18 @@
+{
+  "test_soru_sayisi": 50,
+  "kaynak_madde_sayisi": 72,
+  "colab_chunk_sayisi": 91,
+  "onceki_colab_hit1": 0.84,
+  "onceki_colab_hit3": 0.92,
+  "baseline_dogruluk": 0.6,
+  "baseline_kaynak": 0.64,
+  "rag_dogruluk": 0.9,
+  "rag_kaynak": 0.9,
+  "hit3_basarisiz_soru_numaralari": [
+    7,
+    17,
+    24,
+    39
+  ],
+  "not": "Arama metrikleri önceki Colab çıktısından; cevap puanları tek değerlendiricili belgeye dayalı incelemeden. Bağımsız uzman doğrulaması yok."
+}
